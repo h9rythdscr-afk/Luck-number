@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刮刮乐幸运尾号生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Lucky Number Ritual</p >
+        <h1>刮刮乐幸运尾号生成器</h1>
+        <p class="desc">
+          输入今日日期、时间和你的出生日期，结合数字能量、五行尾数与娱乐型起数逻辑，生成今日幸运尾号。
+        </p >
+      </div>
+
+      <div class="hero-ticket">
+        <span>今日手气</span>
+        <strong id="dailyEnergy">等待起数</strong>
+        <small>理性娱乐 · 小额尝试</small>
+      </div>
+    </header>
+
+    <main>
+      <section class="card input-card">
+        <div class="section-title">
+          <h2>第一步：输入起数信息</h2>
+          <span>今日时间 + 出生日期 = 今日幸运尾号</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            今日日期
+            <input type="date" id="dateInput" />
+          </label>
+
+          <label>
+            当前时间
+            <input type="time" id="timeInput" />
+          </label>
+
+          <label>
+            你的出生日期
+            <input type="date" id="birthInput" />
+          </label>
+
+          <label>
+            尾号范围
+            <select id="rangeInput">
+              <option value="single">0 - 9 单位尾号</option>
+              <option value="double">00 - 99 双位尾号</option>
+            </select>
+          </label>
+
+          <label>
+            选号风格
+            <select id="methodInput">
+              <option value="meihua">梅花起数感</option>
+              <option value="wuxing">五行数字感</option>
+              <option value="mix">综合仪式感</option>
+            </select>
+          </label>
+
+          <label>
+            今日预算提醒
+            <input type="number" id="budgetInput" placeholder="例如：20" min="0" />
+          </label>
+        </div>
+
+        <button class="primary-btn" id="generateBtn">生成今日幸运尾号</button>
+      </section>
+
+      <section class="result-section" id="resultSection">
+        <div class="ticket-card">
+          <div class="ticket-top">
+            <div>
+              <p class="ticket-label">今日主推尾号</p >
+              <h2 id="mainNumber">-</h2>
+            </div>
+            <div class="stamp" id="luckLevel">待生成</div>
+          </div>
+
+          <div class="scratch-area">
+            <div class="scratch-title">备选尾号</div>
+            <div class="backup-list" id="backupNumbers">
+              <span>-</span>
+              <span>-</span>
+            </div>
+          </div>
+
+          <div class="lucky-meter">
+            <div class="meter-head">
+              <span>幸运指数</span>
+              <strong id="scoreText">0 / 100</strong>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+          </div>
+
+          <div class="reason-box">
+            <h3>今日起数说明</h3>
+            <p id="reasonText">填写信息后生成今日娱乐选号参考。</p >
+          </div>
+
+          <div class="advice-box">
+            <h3>今日提示</h3>
+            <p id="adviceText">请理性娱乐，小额尝试，不要连续加注。</p >
+          </div>
+
+          <div class="ticket-bottom">
+            <button class="ghost-btn" id="copyBtn">复制结果</button>
+            <button class="primary-btn" id="saveBtn">保存记录</button>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <h3>数字五行参考</h3>
+          <div class="wuxing-grid">
+            <div><strong>1 / 6</strong><span>水 · 流动</span></div>
+            <div><strong>2 / 7</strong><span>火 · 手气</span></div>
+            <div><strong>3 / 8</strong><span>木 · 生发</span></div>
+            <div><strong>4 / 9</strong><span>金 · 收获</span></div>
+            <div><strong>5 / 0</strong><span>土 · 稳定</span></div>
+          </div>
+
+          <div class="warning">
+            本工具仅供娱乐和仪式感参考，不构成中奖预测。刮刮乐中奖结果具有随机性，请理性购彩。
+          </div>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="section-title">
+          <h2>历史记录</h2>
+          <button class="danger-btn" id="clearHistoryBtn">清空记录</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <p class="empty">暂无历史记录</p >
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
